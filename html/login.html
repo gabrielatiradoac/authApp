@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>login</h1>
+
+    <p id="info" class="error" style="display:none;"></p>
+
+    <form class="card" method="POST" action="/login">
+      <label>
+        username
+        <input type="text" name="username" autocomplete="username" required />
+      </label>
+
+      <label>
+        password
+        <input type="password" name="password" autocomplete="current-password" required />
+      </label>
+
+      <button class="btn" type="submit">login</button>
+    </form>
+
+    <p class="muted">tip: if credentials are wrong, you’ll see a message.</p>
+  </div>
+
+  <script>
+    // Read ?info=... from URL and show it
+    const params = new URLSearchParams(window.location.search);
+    const info = params.get("info");
+    if (info) {
+      const infoEl = document.getElementById("info");
+      infoEl.textContent = info;
+      infoEl.style.display = "block";
+    }
+  </script>
+</body>
+</html>

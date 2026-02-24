@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>private page</h1>
+    <p id="msg">loading...</p>
+
+    <div class="nav">
+      <a class="btn btn-outline" href="/">back home</a>
+      <a class="btn btn-outline" href="/logout">logout</a>
+    </div>
+  </div>
+
+  <script>
+    // Call /user to personalize message
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "/user", true);
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        try {
+          const data = JSON.parse(xhr.responseText);
+          document.getElementById("msg").textContent =
+            "you are authenticated as: " + (data.username || "user");
+        } catch (e) {
+          document.getElementById("msg").textContent = "you are authenticated.";
+        }
+      } else {
+        document.getElementById("msg").textContent = "unable to load user.";
+      }
+    };
+    xhr.send();
+  </script>
+</body>
+</html>

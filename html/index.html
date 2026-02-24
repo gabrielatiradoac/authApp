@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 id="welcome">welcome</h1>
+
+    <div class="nav">
+      <a class="btn" href="/private">go to private</a>
+      <a class="btn btn-outline" href="/logout">logout</a>
+    </div>
+
+    <p class="muted">this page is protected. you must be logged in to see it.</p>
+  </div>
+
+  <script>
+    // Call /user to display username
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "/user", true);
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        try {
+          const data = JSON.parse(xhr.responseText);
+          const username = data.username ? data.username : "user";
+          document.getElementById("welcome").textContent = "welcome, " + username;
+        } catch (e) {
+          document.getElementById("welcome").textContent = "welcome";
+        }
+      }
+    };
+    xhr.send();
+  </script>
+</body>
+</html>

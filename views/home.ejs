@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Home</title>
+  </head>
+  <body>
+    <h1>Home</h1>
+
+    <% if (user) { %>
+      <p>Logged in as <strong><%= user.username %></strong></p>
+      <a href="/logout">Logout</a>
+    <% } else { %>
+      <p>You are not logged in.</p>
+      <a href="/register">Register</a> |
+      <a href="/login">Login</a>
+    <% } %>
+  </body>
+</html>

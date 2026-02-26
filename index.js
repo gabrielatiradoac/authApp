@@ -24,7 +24,12 @@ app.use(
   session({
     secret: 'secret',
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+
+    cookie: {
+      secure: false,
+      maxAge: 60000 // 60 seconds (you can change to 90000 for 90 seconds)
+    }
   })
 );
 
@@ -78,6 +83,33 @@ app.get('/private', connectEnsureLogin.ensureLoggedIn('/login'), (req, res) => {
 app.get('/user', connectEnsureLogin.ensureLoggedIn('/login'), (req, res) => {
   res.json({ username: req.user.username });
 });
+
+app.get('/seed-users', async (req, res) => {
+  try {
+    const users = [
+      { username: 'paul', password: 'paul' },
+      { username: 'joy',  password: 'joy'  },
+      { username: 'ray',  password: 'ray'  }
+    ];
+
+    const results = [];
+
+    for (const u of users) {
+      try {
+        await UserDetails.register({ username: u.username }, u.password);
+        results.push(`created: ${u.username}/${u.password}`);
+      } catch (err) {
+        // if the user already exists, don’t crash
+        results.push(`skipped: ${u.username} (already exists)`);
+      }
+    }
+
+    res.send(results.join('<br>'));
+  } catch (err) {
+    res.status(500).send(err.message);
+  }
+});
+
 
 // Logout
 app.get('/logout', (req, res, next) => {
